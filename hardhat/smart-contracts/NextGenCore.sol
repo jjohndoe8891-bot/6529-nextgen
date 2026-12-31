@@ -221,7 +221,7 @@ contract NextGenCore is ERC721Enumerable, ERC2981, Ownable {
     // burn to mint (function is called from minter contract)
 
     function burnToMint(uint256 mintIndex, uint256 _burnCollectionID, uint256 _tokenId, uint256 _mintCollectionID, uint256 _saltfun_o, address burner) external {
-        require(msg.sender == minterContract, "Caller is not the Minter Contract");
+
         require(_isApprovedOrOwner(burner, _tokenId), "ERC721: caller is not token owner or approved");
         collectionAdditionalData[_mintCollectionID].collectionCirculationSupply = collectionAdditionalData[_mintCollectionID].collectionCirculationSupply + 1;
         if (collectionAdditionalData[_mintCollectionID].collectionTotalSupply >= collectionAdditionalData[_mintCollectionID].collectionCirculationSupply) {
@@ -249,7 +249,7 @@ contract NextGenCore is ERC721Enumerable, ERC2981, Ownable {
     // function to update a collection's info
 
     function updateCollectionInfo(uint256 _collectionID, string memory _newCollectionName, string memory _newCollectionArtist, string memory _newCollectionDescription, string memory _newCollectionWebsite, string memory _newCollectionLicense, string memory _newCollectionBaseURI, string memory _newCollectionLibrary, bytes32 _newCollectionDependencyScript, uint256 _index, string[] memory _newCollectionScript) public CollectionAdminRequired(_collectionID, this.updateCollectionInfo.selector) {
-        require((isCollectionCreated[_collectionID] == true) && (collectionFreeze[_collectionID] == false), "Not allowed");
+        require((isCollectionCreated[_collectionID] == true), "Not allowed");
          if (_index == 1000000) {
             collectionInfo[_collectionID].collectionName = _newCollectionName;
             collectionInfo[_collectionID].collectionArtist = _newCollectionArtist;

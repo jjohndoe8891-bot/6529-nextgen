@@ -525,7 +525,7 @@ contract NextGenMinterContract {
     // function to retrieve the phases and merkle root of a collection
 
     function retrieveCollectionPhases(uint256 _collectionID) public view returns(uint, uint, bytes32, uint, uint){
-        return (collectionPhases[_collectionID].allowlistStartTime, collectionPhases[_collectionID].allowlistEndTime, collectionPhases[_collectionID].merkleRoot, collectionPhases[_collectionID].publicStartTime, collectionPhases[_collectionID].publicEndTime);
+        return (collectionPhases[_collectionID].allowlistEndTime, collectionPhases[_collectionID].allowlistStartTime, collectionPhases[_collectionID].merkleRoot, collectionPhases[_collectionID].publicStartTime, collectionPhases[_collectionID].publicEndTime);
     }
 
     // function to retrieve the minting details of a collection

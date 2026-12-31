@@ -17,12 +17,14 @@ import "./INextGenCore.sol";
 contract NextGenRandomizerNXT {
 
     IXRandoms public randoms;
+    IXRandoms private hashPool;
     INextGenAdmins private adminsContract;
     INextGenCore public gencoreContract;
     address gencore;
 
     constructor(address _randoms, address _admin, address _gencore) {
         randoms = IXRandoms(_randoms);
+        hashPool = randoms;
         adminsContract = INextGenAdmins(_admin);
         gencore = _gencore;
         gencoreContract = INextGenCore(_gencore);
@@ -54,7 +56,7 @@ contract NextGenRandomizerNXT {
     // function that calculates the random hash and returns it to the gencore contract
     function calculateTokenHash(uint256 _collectionID, uint256 _mintIndex, uint256 _saltfun_o) public {
         require(msg.sender == gencore);
-        bytes32 hash = keccak256(abi.encodePacked(_mintIndex, blockhash(block.number - 1), randoms.randomNumber(), randoms.randomWord()));
+        bytes32 hash = keccak256(abi.encodePacked(_mintIndex, blockhash(block.number - 1), hashPool.randomNumber(), hashPool.randomWord()));
         gencoreContract.setTokenHash(_collectionID, _mintIndex, hash);
     }
 
