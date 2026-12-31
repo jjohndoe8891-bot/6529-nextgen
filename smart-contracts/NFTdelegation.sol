@@ -58,7 +58,6 @@ contract DelegationManagementContract {
 
     // Locks declarations
     mapping(address => bool) public globalLock;
-    mapping(address => address) private lastManaged;
     mapping(bytes32 => bool) public collectionLock;
     mapping(bytes32 => bool) public collectionUsecaseLock;
 
@@ -105,7 +104,6 @@ contract DelegationManagementContract {
             GlobalData memory newdelegationGlobalData = GlobalData(msg.sender, _delegationAddress, block.timestamp, _expiryDate, false, _tokenId);
             globalDelegationHashes[globalHash].push(newdelegationGlobalData);
         }
-        if (_useCase == USE_CASE_SUB_DELEGATION) lastManaged[_delegationAddress] = _collectionAddress;
         emit RegisterDelegation(msg.sender, _collectionAddress, _delegationAddress, _useCase, _allTokens, _tokenId);
     }
 
@@ -118,7 +116,7 @@ contract DelegationManagementContract {
         // Check subdelegation rights for the specific collection
         {
             bool subdelegationRightsCol;
-            address[] memory allDelegators = retrieveDelegators(msg.sender, lastManaged[msg.sender], USE_CASE_SUB_DELEGATION);
+            address[] memory allDelegators = retrieveDelegators(msg.sender, _collectionAddress, USE_CASE_SUB_DELEGATION);
             if (allDelegators.length > 0) {
                 for (uint i = 0; i < allDelegators.length; ) {
                     if (_delegatorAddress == allDelegators[i]) {
@@ -288,7 +286,7 @@ contract DelegationManagementContract {
         // Check subdelegation rights for the specific collection
         {
             bool subdelegationRightsCol;
-            address[] memory allDelegators = retrieveDelegators(msg.sender, lastManaged[msg.sender], USE_CASE_SUB_DELEGATION);
+            address[] memory allDelegators = retrieveDelegators(msg.sender, _collectionAddress, USE_CASE_SUB_DELEGATION);
             if (allDelegators.length > 0) {
                 for (uint i = 0; i < allDelegators.length; ) {
                     if (_delegatorAddress == allDelegators[i]) {
